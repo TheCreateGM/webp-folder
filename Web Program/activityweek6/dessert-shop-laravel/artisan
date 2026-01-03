@@ -1,0 +1,78 @@
+#!/usr/bin/env php
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Dessert Shop Laravel - Simplified Artisan Console
+|--------------------------------------------------------------------------
+|
+| This is a simplified artisan console for the dessert shop Laravel project.
+| It provides basic functionality like serve, without requiring the full
+| Laravel framework structure.
+|
+*/
+
+// Parse command line arguments
+$command = $argv[1] ?? null;
+$options = array_slice($argv, 2);
+
+// Handle different commands
+switch ($command) {
+    case 'serve':
+        $host = '127.0.0.1';
+        $port = '8000';
+        
+        // Parse options for host and port
+        foreach ($options as $option) {
+            if (strpos($option, '--host=') === 0) {
+                $host = substr($option, 7);
+            } elseif (strpos($option, '--port=') === 0) {
+                $port = substr($option, 7);
+            }
+        }
+        
+        echo "Laravel development server started: http://{$host}:{$port}\n";
+        echo "Press Ctrl+C to stop the server\n";
+        
+        // Start the PHP built-in server
+        $command = "php -S {$host}:{$port} -t public";
+        passthru($command);
+        break;
+        
+    case 'list':
+    case null:
+        echo "\033[32mDessert Shop Laravel\033[0m version 1.0.0\n\n";
+        echo "Usage:\n";
+        echo "  command [options] [arguments]\n\n";
+        echo "Available commands:\n";
+        echo "  \033[32mserve\033[0m          Serve the application on the PHP development server\n";
+        echo "  \033[32mlist\033[0m           List all available commands\n";
+        echo "  \033[32mhelp\033[0m           Display help for a command\n\n";
+        echo "Options:\n";
+        echo "  --host[=HOST]     The host address to serve the application on [default: 127.0.0.1]\n";
+        echo "  --port[=PORT]     The port to serve the application on [default: 8000]\n";
+        break;
+        
+    case 'help':
+        $helpCommand = $options[0] ?? null;
+        if ($helpCommand === 'serve') {
+            echo "Usage:\n";
+            echo "  serve [options]\n\n";
+            echo "Description:\n";
+            echo "  Serve the application on the PHP development server\n\n";
+            echo "Options:\n";
+            echo "  --host[=HOST]     The host address to serve the application on [default: 127.0.0.1]\n";
+            echo "  --port[=PORT]     The port to serve the application on [default: 8000]\n";
+        } else {
+            echo "Usage:\n";
+            echo "  help [command]\n\n";
+            echo "Description:\n";
+            echo "  Display help for a command\n";
+        }
+        break;
+        
+    default:
+        echo "Command '{$command}' not found.\n";
+        echo "Run 'php artisan list' to see available commands.\n";
+        exit(1);
+}

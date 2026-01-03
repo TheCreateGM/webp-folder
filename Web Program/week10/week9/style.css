@@ -1,0 +1,103 @@
+* {
+    box-sizing: border-box;
+}
+:root {
+    --sidebar-width: 250px;
+    --content-gutter: 20px;
+}
+body {
+    margin: 0; /* remove default margin that can cause overlap visuals */
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    background: #f4f4f4;
+}
+.form-container {
+    width: 55%;
+    margin: 100px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+button:hover {
+    background: #0056b3;
+}
+.error {
+    color: red;
+}
+.success {
+    color: green;
+}
+/* Main Content Area */
+.content {
+    /* Ensure content sits to the right of the fixed sidebar */
+    margin-left: calc(var(--sidebar-width) + var(--content-gutter));
+    padding: 20px;
+    width: calc(100% - (var(--sidebar-width) + var(--content-gutter)));
+    overflow-x: auto; /* prevent clipping on small screens */
+}
+/* Left Navbar */
+.sidebar {
+    height: 100vh;
+    width: var(--sidebar-width);
+    background-color: #333;
+    color: white;
+    padding-top: 20px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+}
+.sidebar a {
+    display: block;
+    color: white;
+    padding: 15px;
+    text-decoration: none;
+    font-size: 18px;
+    margin: 5px 0;
+}
+.sidebar a:hover {
+    background-color: #575757;
+}
+/* Table Styles */
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background: #fff; /* ensure text is visible */
+    border: 1px solid #ddd; /* visible outer border */
+    table-layout: fixed; /* prevent first column from collapsing */
+    min-width: 900px; /* keep all 4 columns visible; scroll if needed */
+}
+
+/* Column sizing for 4-column staff table */
+th:first-child, td:first-child { width: 110px; }
+th:nth-child(2), td:nth-child(2) { width: 30%; }
+th:nth-child(3), td:nth-child(3) { width: 40%; }
+th:nth-child(4), td:nth-child(4) { width: 120px; }
+th, td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #ddd; /* draw full cell borders so columns are always visible */
+    white-space: nowrap; /* keep labels readable */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+th {
+    background-color: #f2f2f2;
+}
+tr:hover {
+    background-color: #f1f1f1;
+}

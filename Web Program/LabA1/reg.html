@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="/course-registration" method="post">
+        <h2>Course Registration</h2>
+        
+        <div>
+            <label for="studentName">Full Name:</label>
+            <input type="text" id="studentName" name="studentName" required>
+        </div>
+        
+        <div>
+            <label for="studentId">Student ID:</label>
+            <input type="text" id="studentId" name="studentId" required>
+        </div>
+        
+        <div>
+            <label for="course">Select Course:</label>
+            <select id="course" name="course" required>
+                <option value="">-- Select a course --</option>
+                <option value="cs101">CS 101: Introduction to Programming</option>
+                <option value="cs201">CS 201: Data Structures</option>
+                <option value="cs301">CS 301: Algorithms</option>
+                <option value="cs401">CS 401: Web Development</option>
+            </select>
+        </div>
+        
+        <div>
+            <label>Preferred Schedule:</label><br>
+            <input type="radio" id="morning" name="schedule" value="morning" required>
+            <label for="morning">Morning (9:00 AM - 12:00 PM)</label><br>
+            
+            <input type="radio" id="afternoon" name="schedule" value="afternoon">
+            <label for="afternoon">Afternoon (1:00 PM - 4:00 PM)</label><br>
+            
+            <input type="radio" id="evening" name="schedule" value="evening">
+            <label for="evening">Evening (6:00 PM - 9:00 PM)</label>
+        </div>
+        
+        <div>
+            <label for="comments">Additional Comments:</label><br>
+            <textarea id="comments" name="comments" rows="4" cols="50"></textarea>
+        </div>
+        
+        <div>
+            <input type="checkbox" id="terms" name="terms" required>
+            <label for="terms">I agree to the terms and conditions</label>
+        </div>
+        
+        <button type="submit">Register for Course</button>
+        <button type="reset">Reset Form</button>
+    </form>
+</body>
+</html>
